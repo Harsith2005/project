@@ -1,0 +1,45 @@
+import {
+  BarChart3, Briefcase, Building2, CalendarClock, CreditCard, FileSignature, FileText, Headphones, KanbanSquare,
+  LayoutDashboard, MessagesSquare, RefreshCcw, Rocket, Settings, Target, UserRound, Users, Wrench,
+} from 'lucide-react'
+
+export const NAV = [
+  { section: 'Overview' },
+  { to: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { section: 'Sales' },
+  { to: '/leads', label: 'Leads', icon: Target, perms: ['leads.view_all', 'leads.view_own'] },
+  { to: '/opportunities', label: 'Opportunities', icon: Briefcase, perms: ['opps.view'] },
+  { to: '/pipeline', label: 'Pipeline', icon: KanbanSquare, perms: ['opps.view'] },
+  { to: '/proposals', label: 'Proposals', icon: FileSignature, perms: ['proposals.view'] },
+  { to: '/contacts', label: 'Contacts', icon: UserRound, perms: ['clients.view'] },
+  { to: '/companies', label: 'Companies', icon: Building2, perms: ['clients.view'] },
+  { to: '/follow-ups', label: 'Follow-ups', icon: CalendarClock, perms: ['tasks.manage'] },
+  { to: '/communication', label: 'Communication', icon: MessagesSquare, perms: ['comms.view'] },
+  { section: 'Delivery' },
+  { to: '/onboarding', label: 'Onboarding', icon: Rocket, perms: ['onboarding.view'] },
+  { to: '/services', label: 'Services', icon: Wrench, perms: ['services.view'] },
+  { to: '/support', label: 'Support Tickets', icon: Headphones, perms: ['tickets.view'] },
+  { to: '/renewals', label: 'Renewals', icon: RefreshCcw, perms: ['clients.view'] },
+  { section: 'Finance' },
+  { to: '/invoices', label: 'Invoices', icon: FileText, perms: ['invoices.view'] },
+  { to: '/payments', label: 'Payments', icon: CreditCard, perms: ['payments.view'] },
+  { section: 'Insights' },
+  { to: '/reports', label: 'Reports', icon: BarChart3, perms: ['reports.view'] },
+  { section: 'Admin' },
+  { to: '/team', label: 'Team Management', icon: Users, perms: ['users.view'] },
+  { to: '/settings', label: 'Settings', icon: Settings },
+]
+
+export const ENTITY_ROUTES = {
+  lead: (id) => `/leads/${id}`,
+  opportunity: (id) => `/opportunities/${id}`,
+  proposal: (id) => `/proposals/${id}`,
+  account: (id) => `/companies/${id}`,
+  task: () => '/follow-ups',
+  ticket: (id) => `/support/${id}`,
+  invoice: (id) => `/invoices/${id}`,
+  payment: () => '/payments',
+  onboarding: (id) => `/onboarding/${id}`,
+  service: () => '/services',
+  contract: () => '/renewals',
+}

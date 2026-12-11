@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+backend/.env
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/test_uploads/
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+.DS_Store
